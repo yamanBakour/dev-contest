@@ -6,6 +6,7 @@ import { PatientForm } from './pages/PatientForm'
 import { AppointmentForm } from './pages/AppointmentForm'
 import { Sidebar } from './components/layout/Sidebar'
 import { Header } from './components/layout/Header'
+import { Toaster } from "./components/ui/sonner";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return auth.isAuthenticated() ? <>{children}</> : <Navigate to="/login" />
@@ -30,7 +31,10 @@ function App() {
                     <Routes>
                       <Route path="/" element={<Dashboard />} />
                       <Route path="/patients" element={<PatientForm />} />
-                      <Route path="/appointments/new" element={<AppointmentForm />} />
+                      <Route
+                        path="/appointments/new"
+                        element={<AppointmentForm />}
+                      />
                     </Routes>
                   </main>
                 </div>
@@ -39,8 +43,9 @@ function App() {
           }
         />
       </Routes>
+      <Toaster position="top-right" richColors theme="light" />
     </Router>
-  )
+  );
 }
 
 export default App

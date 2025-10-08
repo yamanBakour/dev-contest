@@ -1,24 +1,19 @@
-import { Link, useLocation } from 'react-router-dom'
-import { 
-  Calendar, 
-  Users, 
-  FileText, 
-  LogOut,
-  Stethoscope 
-} from 'lucide-react'
-import { Button } from '~/components/ui/Button'
-import { cn } from '~/lib/utils'
-import { auth } from '~/lib/auth'
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Calendar, Users, FileText, LogOut, Stethoscope } from "lucide-react";
+import { Button } from "~/components/ui/Button";
+import { cn } from "~/lib/utils";
+import { auth } from "~/lib/auth";
 
 const menuItems = [
-  { path: '/', icon: Calendar, label: 'Appointments' },
-  { path: '/patients', icon: Users, label: 'Patients' },
-  { path: '/appointments/new', icon: FileText, label: 'New Appointment' },
-]
+  { path: "/", icon: Calendar, label: "Appointments" },
+  { path: "/patients", icon: Users, label: "Patients" },
+  { path: "/appointments/new", icon: FileText, label: "New Appointment" },
+];
 
 export function Sidebar() {
-  const location = useLocation()
-  const user = auth.getUser()
+  const location = useLocation();
+  const user = auth.getUser();
+  const navigate = useNavigate();
 
   return (
     <div className="flex h-full flex-col bg-slate-800 text-white">
@@ -32,9 +27,9 @@ export function Sidebar() {
 
       <nav className="flex-1 space-y-2 p-4">
         {menuItems.map((item) => {
-          const Icon = item.icon
-          const isActive = location.pathname === item.path
-          
+          const Icon = item.icon;
+          const isActive = location.pathname === item.path;
+
           return (
             <Link key={item.path} to={item.path}>
               <Button
@@ -48,7 +43,7 @@ export function Sidebar() {
                 {item.label}
               </Button>
             </Link>
-          )
+          );
         })}
       </nav>
 
@@ -60,12 +55,15 @@ export function Sidebar() {
         <Button
           variant="ghost"
           className="w-full justify-start gap-3 text-red-400 hover:text-red-300 hover:bg-slate-700"
-          onClick={() => auth.logout()}
+          onClick={() => {
+            auth.logout();
+            navigate("/login");
+          }}
         >
           <LogOut className="h-4 w-4" />
           Logout
         </Button>
       </div>
     </div>
-  )
+  );
 }
